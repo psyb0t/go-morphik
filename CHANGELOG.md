@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.2, 2026-12-11
+
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes three `net/http` vulnerabilities found by govulncheck (GO-2026-7052, GO-2026-7051, GO-2026-7049).
+- The development image is based on `golang:1.26.12-trixie` with a new pinned digest.
+- Updated the Go version in the setup reference for the go-morphik skill. The exported API is unchanged.
+
 ## v0.2.1, 2026-11-20
 
 - Raised the minimum Go version in `go.mod` from 1.26.10 to 1.26.11, which fixes the `net/http` crash GO-2026-6859 found by govulncheck.

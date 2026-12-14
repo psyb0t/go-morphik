@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.3, 2026-12-14
+
+- Added the `SupportsSavedModelId` field (`*bool`, JSON `supports_saved_model_id`) to `ModelResponse`.
+- Added the optional `AppId` field (`*string`, query parameter `app_id`) to `DeleteCloudAppAppsDeleteParams`. `NewDeleteCloudAppAppsDeleteRequest` sends it when set.
+- Nothing was removed or renamed.
+
 ## v0.2.2, 2026-12-11
 
 - Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes three `net/http` vulnerabilities found by govulncheck (GO-2026-7052, GO-2026-7051, GO-2026-7049).

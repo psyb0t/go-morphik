@@ -1118,12 +1118,13 @@ type MigrationIngestResponseStatus string
 
 // ModelResponse Response for a saved model.
 type ModelResponse struct {
-	Config    map[string]interface{} `json:"config"`
-	CreatedAt string                 `json:"created_at"`
-	Id        string                 `json:"id"`
-	Name      string                 `json:"name"`
-	Provider  string                 `json:"provider"`
-	UpdatedAt string                 `json:"updated_at"`
+	Config               map[string]interface{} `json:"config"`
+	CreatedAt            string                 `json:"created_at"`
+	Id                   string                 `json:"id"`
+	Name                 string                 `json:"name"`
+	Provider             string                 `json:"provider"`
+	SupportsSavedModelId *bool                  `json:"supports_saved_model_id,omitempty"`
+	UpdatedAt            string                 `json:"updated_at"`
 }
 
 // ModelsResponse Response for available models endpoint
@@ -1444,6 +1445,7 @@ type SaveApiKeyApiKeysPostParams struct {
 type DeleteCloudAppAppsDeleteParams struct {
 	// AppName Name of the application to delete
 	AppName             string  `form:"app_name" json:"app_name"`
+	AppId               *string `form:"app_id,omitempty" json:"app_id,omitempty"`
 	Authorization       *string `json:"authorization,omitempty"`
 	XMorphikAdminSecret *string `json:"X-Morphik-Admin-Secret,omitempty"`
 }
@@ -6188,6 +6190,18 @@ func NewDeleteCloudAppAppsDeleteRequest(server string, params *DeleteCloudAppApp
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if params.AppId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "app_id", *params.AppId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if encoded := queryValues.Encode(); encoded != "" {

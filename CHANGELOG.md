@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.0, 2026-12-30
+
+- Breaking: removed six operations that Morphik's API spec no longer lists. Each had a `Client` method, a `ClientWithResponses` `...WithResponse` method, a `New...Request` builder, a `Parse...Response` function, a response type and the `ClientInterface` entries.
+- Removed `QueryCompletionQueryPost`, with `QueryCompletionQueryPostWithBody`, `QueryCompletionQueryPostParams`, `QueryCompletionQueryPostJSONRequestBody` and `QueryCompletionQueryPostResponse`.
+- Removed `QueryDocumentIngestDocumentQueryPostWithBody`, with `QueryDocumentIngestDocumentQueryPostParams`, `QueryDocumentIngestDocumentQueryPostMultipartRequestBody` and `QueryDocumentIngestDocumentQueryPostResponse`.
+- Removed the chat operations `ListChatConversationsChatsGet`, `GetChatHistoryChatChatIdGet` and `UpdateChatTitleChatsChatIdTitlePatch`, with their `Params` and `Response` types.
+- Removed the request and response types those operations used: `CompletionQueryRequest`, `CompletionResponse`, `BodyQueryDocumentIngestDocumentQueryPost`, `DocumentQueryResponse`, `IngestionOptions`, `ChatMessage`, `ChatMessageRole` (with `ChatMessageRoleUser` and `ChatMessageRoleAssistant`) and `ChatTitleResponse`.
+- Removed the prompt override types `QueryPromptOverride`, `QueryPromptOverrides`, `EntityExtractionExample`, `EntityExtractionPromptOverride`, `EntityResolutionExample`, `EntityResolutionPromptOverride` and `StructuredCompletion`.
+- Migration: delete calls to the removed methods. Nothing was added or renamed.
+
 ## v0.2.3, 2026-12-14
 
 - Added the `SupportsSavedModelId` field (`*bool`, JSON `supports_saved_model_id`) to `ModelResponse`.

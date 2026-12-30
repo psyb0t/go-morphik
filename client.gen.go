@@ -36,24 +36,6 @@ func (e BodyMigrateDocumentMigrateDocumentPostOnConflict) Valid() bool {
 	}
 }
 
-// Defines values for ChatMessageRole.
-const (
-	ChatMessageRoleAssistant ChatMessageRole = "assistant"
-	ChatMessageRoleUser      ChatMessageRole = "user"
-)
-
-// Valid indicates whether the value is a known member of the ChatMessageRole enum.
-func (e ChatMessageRole) Valid() bool {
-	switch e {
-	case ChatMessageRoleAssistant:
-		return true
-	case ChatMessageRoleUser:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for DocumentContentType.
 const (
 	DocumentContentTypeString DocumentContentType = "string"
@@ -327,37 +309,12 @@ type BodyMigrateDocumentMigrateDocumentPost struct {
 // BodyMigrateDocumentMigrateDocumentPostOnConflict defines model for BodyMigrateDocumentMigrateDocumentPost.OnConflict.
 type BodyMigrateDocumentMigrateDocumentPostOnConflict string
 
-// BodyQueryDocumentIngestDocumentQueryPost defines model for Body_query_document_ingest_document_query_post.
-type BodyQueryDocumentIngestDocumentQueryPost struct {
-	File             openapi_types.File `json:"file"`
-	IngestionOptions *string            `json:"ingestion_options,omitempty"`
-	Prompt           string             `json:"prompt"`
-	ResponseSchema   *string            `json:"response_schema,omitempty"`
-}
-
 // BodyUpdateDocumentFileDocumentsDocumentIdUpdateFilePost defines model for Body_update_document_file_documents__document_id__update_file_post.
 type BodyUpdateDocumentFileDocumentsDocumentIdUpdateFilePost struct {
 	File          openapi_types.File `json:"file"`
 	Metadata      *string            `json:"metadata,omitempty"`
 	MetadataTypes *string            `json:"metadata_types,omitempty"`
 	UseColpali    *bool              `json:"use_colpali,omitempty"`
-}
-
-// ChatMessage Simple chat message model for chat persistence.
-type ChatMessage struct {
-	Content   string          `json:"content"`
-	Role      ChatMessageRole `json:"role"`
-	Timestamp *string         `json:"timestamp,omitempty"`
-}
-
-// ChatMessageRole defines model for ChatMessage.Role.
-type ChatMessageRole string
-
-// ChatTitleResponse Response for chat title update endpoint
-type ChatTitleResponse struct {
-	Message string `json:"message"`
-	Status  string `json:"status"`
-	Title   string `json:"title"`
 }
 
 // ChunkGroup Represents a group of chunks: one main match + its padding chunks
@@ -390,108 +347,6 @@ type ChunkSource struct {
 	ChunkNumber int      `json:"chunk_number"`
 	DocumentId  string   `json:"document_id"`
 	Score       *float64 `json:"score,omitempty"`
-}
-
-// CompletionQueryRequest Request model for completion generation
-type CompletionQueryRequest struct {
-	// ChatId Optional chat session ID for persisting conversation history
-	ChatId *string `json:"chat_id,omitempty"`
-
-	// EndUserId Optional end-user scope for the operation
-	EndUserId *string `json:"end_user_id,omitempty"`
-
-	// Filters Metadata filters supporting logical operators ($and/$or/$not/$nor) and field predicates ($eq/$ne/$gt/$gte/$lt/$lte/$in/$nin/$exists/$type/$regex/$contains).
-	Filters *map[string]interface{} `json:"filters,omitempty"`
-
-	// FolderDepth Folder scope depth. 0 or None = exact folder only, -1 = include all descendants, n > 0 = include descendants up to n levels deeper.
-	FolderDepth *int `json:"folder_depth,omitempty"`
-
-	// FolderName Optional folder scope. Accepts a folder PATH (e.g., '/Company/Reports') or list of paths.
-	FolderName *CompletionQueryRequest_FolderName `json:"folder_name,omitempty"`
-
-	// InlineCitations Whether to include inline citations with filename and page number in the response
-	InlineCitations *bool `json:"inline_citations,omitempty"`
-
-	// K Maximum number of chunks or documents to return.
-	K *int `json:"k,omitempty"`
-
-	// LlmConfig LiteLLM-compatible model configuration (e.g., model name, API key, base URL)
-	LlmConfig *map[string]interface{} `json:"llm_config,omitempty"`
-
-	// MaxTokens Maximum number of tokens allowed in the generated completion.
-	MaxTokens *int `json:"max_tokens,omitempty"`
-
-	// MinScore Minimum similarity score a result must meet before it is returned.
-	MinScore *float64 `json:"min_score,omitempty"`
-
-	// OutputFormat How to return image chunks: base64 (default), url, or text (markdown format)
-	OutputFormat *OutputFormat `json:"output_format,omitempty"`
-
-	// Padding Number of additional chunks/pages to retrieve before and after matched chunks (ColPali only)
-	Padding *int `json:"padding,omitempty"`
-
-	// PromptOverrides Optional customizations for entity extraction, resolution, and query prompts
-	PromptOverrides *QueryPromptOverrides `json:"prompt_overrides,omitempty"`
-
-	// Query Natural-language query used to retrieve relevant chunks or documents.
-	Query *string `json:"query,omitempty"`
-
-	// QueryImage Base64-encoded image to use as query for Morphik multimodal retrieval. Requires use_colpali=True. Mutually exclusive with 'query'.
-	QueryImage *string `json:"query_image,omitempty"`
-
-	// Schema Schema for structured output, can be a Pydantic model or JSON schema dict
-	Schema *CompletionQueryRequest_Schema `json:"schema,omitempty"`
-
-	// StreamResponse Whether to stream the response back in chunks
-	StreamResponse *bool `json:"stream_response,omitempty"`
-
-	// Temperature Sampling temperature passed to the completion model (None uses provider default).
-	Temperature *float64 `json:"temperature,omitempty"`
-
-	// UseColpali When provided, uses Morphik's finetuned ColPali style embeddings (recommended to be True for high quality retrieval).
-	UseColpali *bool `json:"use_colpali,omitempty"`
-
-	// UseReranking When provided, overrides the workspace reranking configuration for this request.
-	UseReranking *bool `json:"use_reranking,omitempty"`
-}
-
-// CompletionQueryRequestFolderName0 defines model for CompletionQueryRequest.FolderName.0.
-type CompletionQueryRequestFolderName0 = string
-
-// CompletionQueryRequestFolderName1 defines model for CompletionQueryRequest.FolderName.1.
-type CompletionQueryRequestFolderName1 = []string
-
-// CompletionQueryRequest_FolderName Optional folder scope. Accepts a folder PATH (e.g., '/Company/Reports') or list of paths.
-type CompletionQueryRequest_FolderName struct {
-	union json.RawMessage
-}
-
-// CompletionQueryRequestSchema0 defines model for CompletionQueryRequest.Schema.0.
-type CompletionQueryRequestSchema0 = interface{}
-
-// CompletionQueryRequestSchema1 defines model for CompletionQueryRequest.Schema.1.
-type CompletionQueryRequestSchema1 map[string]interface{}
-
-// CompletionQueryRequest_Schema Schema for structured output, can be a Pydantic model or JSON schema dict
-type CompletionQueryRequest_Schema struct {
-	union json.RawMessage
-}
-
-// CompletionResponse Response from completion generation
-type CompletionResponse struct {
-	Completion   CompletionResponse_Completion `json:"completion"`
-	FinishReason *string                       `json:"finish_reason,omitempty"`
-	Metadata     *map[string]interface{}       `json:"metadata,omitempty"`
-	Sources      *[]ChunkSource                `json:"sources,omitempty"`
-	Usage        map[string]int                `json:"usage"`
-}
-
-// CompletionResponseCompletion0 defines model for CompletionResponse.Completion.0.
-type CompletionResponseCompletion0 = string
-
-// CompletionResponse_Completion defines model for CompletionResponse.Completion.
-type CompletionResponse_Completion struct {
-	union json.RawMessage
 }
 
 // ConnectorAuthRequest defines model for ConnectorAuthRequest.
@@ -643,33 +498,6 @@ type DocumentPagesResponse struct {
 	TotalPages int      `json:"total_pages"`
 }
 
-// DocumentQueryResponse Response model for document query with optional ingestion follow-up.
-type DocumentQueryResponse struct {
-	// CombinedMetadata Metadata that would be used if ingestion is performed
-	CombinedMetadata *map[string]interface{} `json:"combined_metadata,omitempty"`
-
-	// ExtractedMetadata Structured output coerced to metadata when possible
-	ExtractedMetadata *map[string]interface{} `json:"extracted_metadata,omitempty"`
-
-	// IngestionDocument Queued document stub when ingestion_enqueued is true
-	IngestionDocument *Document `json:"ingestion_document,omitempty"`
-
-	// IngestionEnqueued True when the document was queued for ingestion after extraction
-	IngestionEnqueued *bool `json:"ingestion_enqueued,omitempty"`
-
-	// IngestionOptions Normalized options controlling post-analysis ingestion.
-	IngestionOptions *IngestionOptions `json:"ingestion_options,omitempty"`
-
-	// InputMetadata Original metadata supplied alongside the request
-	InputMetadata *map[string]interface{} `json:"input_metadata,omitempty"`
-
-	// StructuredOutput Raw structured output returned from Morphik On-the-Fly (may be list/dict)
-	StructuredOutput interface{} `json:"structured_output,omitempty"`
-
-	// TextOutput Raw text returned from Morphik On-the-Fly when no schema is provided
-	TextOutput *string `json:"text_output,omitempty"`
-}
-
 // DocumentResult Query result at document level
 type DocumentResult struct {
 	AdditionalMetadata map[string]interface{} `json:"additional_metadata"`
@@ -679,101 +507,6 @@ type DocumentResult struct {
 	DocumentId string                 `json:"document_id"`
 	Metadata   map[string]interface{} `json:"metadata"`
 	Score      float64                `json:"score"`
-}
-
-// EntityExtractionExample Example entity for guiding entity extraction.
-//
-// Used to provide domain-specific examples to the LLM of what entities to extract.
-// These examples help steer the extraction process toward entities relevant to your domain.
-type EntityExtractionExample struct {
-	// Label The entity label (e.g., 'John Doe', 'Apple Inc.')
-	Label string `json:"label"`
-
-	// Properties Optional properties of the entity (e.g., {'role': 'CEO', 'age': 42})
-	Properties *map[string]interface{} `json:"properties,omitempty"`
-
-	// Type The entity type (e.g., 'PERSON', 'ORGANIZATION', 'PRODUCT')
-	Type string `json:"type"`
-}
-
-// EntityExtractionPromptOverride Configuration for customizing entity extraction prompts.
-//
-// This allows you to override both the prompt template used for entity extraction
-// and provide domain-specific examples of entities to be extracted.
-//
-// If only examples are provided (without a prompt_template), they will be
-// incorporated into the default prompt. If only prompt_template is provided,
-// it will be used with default examples (if any).
-//
-// Required placeholders:
-// - {content}: Will be replaced with the text to analyze for entity extraction
-// - {examples}: Will be replaced with formatted examples of entities to extract
-//
-// Example prompt template:
-// ```
-// Extract entities from the following text. Look for entities similar to these examples:
-//
-// {examples}
-//
-// Text to analyze:
-// {content}
-//
-// Extracted entities (in JSON format):
-// ```
-type EntityExtractionPromptOverride struct {
-	// Examples Examples of entities to extract, used to guide the LLM toward domain-specific entity types and patterns.
-	Examples *[]EntityExtractionExample `json:"examples,omitempty"`
-
-	// PromptTemplate Custom prompt template, MUST include both {content} and {examples} placeholders. The {content} placeholder will be replaced with the text to analyze, and {examples} will be replaced with formatted examples.
-	PromptTemplate *string `json:"prompt_template,omitempty"`
-}
-
-// EntityResolutionExample Example for entity resolution, showing how variants should be grouped.
-//
-// Entity resolution is the process of identifying when different references
-// (variants) in text refer to the same real-world entity. These examples
-// help the LLM understand domain-specific patterns for resolving entities.
-type EntityResolutionExample struct {
-	// Canonical The canonical (standard/preferred) form of the entity
-	Canonical string `json:"canonical"`
-
-	// Variants List of variant forms that should resolve to the canonical form
-	Variants []string `json:"variants"`
-}
-
-// EntityResolutionPromptOverride Configuration for customizing entity resolution prompts.
-//
-// Entity resolution identifies and groups variant forms of the same entity.
-// This override allows you to customize how this process works by providing
-// a custom prompt template and/or domain-specific examples.
-//
-// If only examples are provided (without a prompt_template), they will be
-// incorporated into the default prompt. If only prompt_template is provided,
-// it will be used with default examples (if any).
-//
-// Required placeholders:
-// - {entities_str}: Will be replaced with the extracted entities
-// - {examples_json}: Will be replaced with JSON-formatted examples of entity resolution groups
-//
-// Example prompt template:
-// ```
-// I have extracted the following entities:
-//
-// {entities_str}
-//
-// Below are examples of how different entity references can be grouped together:
-//
-// {examples_json}
-//
-// Group the above entities by resolving which mentions refer to the same entity.
-// Return the results in JSON format.
-// ```
-type EntityResolutionPromptOverride struct {
-	// Examples Examples of entity resolution groups showing how variants of the same entity should be resolved to their canonical forms. This is particularly useful for domain-specific terminology, abbreviations, and naming conventions.
-	Examples *[]EntityResolutionExample `json:"examples,omitempty"`
-
-	// PromptTemplate Custom prompt template that MUST include both {entities_str} and {examples_json} placeholders. The {entities_str} placeholder will be replaced with the extracted entities, and {examples_json} will be replaced with JSON-formatted examples of entity resolution groups.
-	PromptTemplate *string `json:"prompt_template,omitempty"`
 }
 
 // FileListResponse defines model for FileListResponse.
@@ -999,24 +732,6 @@ type IngestTextRequest struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// IngestionOptions Normalized options controlling post-analysis ingestion.
-type IngestionOptions struct {
-	// EndUserId Optional end-user scope for the operation.
-	EndUserId *string `json:"end_user_id,omitempty"`
-
-	// FolderName Optional target folder path for the ingested document. Only a single folder is supported.
-	FolderName *string `json:"folder_name,omitempty"`
-
-	// Ingest Whether to enqueue ingestion after metadata extraction.
-	Ingest *bool `json:"ingest,omitempty"`
-
-	// Metadata Metadata to merge into the ingested document when ingestion is triggered.
-	Metadata *map[string]interface{} `json:"metadata,omitempty"`
-
-	// UseColpali Whether to use Morphik's ColPali-style embeddings during ingestion (recommended for quality).
-	UseColpali *bool `json:"use_colpali,omitempty"`
-}
-
 // ListDocsRequest Flexible request model for listing documents with projection and aggregates.
 type ListDocsRequest struct {
 	// CompletedOnly When true, only documents with completed processing status are returned and counted
@@ -1142,61 +857,6 @@ type OAuthAuthResponse struct {
 
 // OutputFormat Output format for image chunks in retrieval results.
 type OutputFormat string
-
-// QueryPromptOverride Configuration for customizing query prompts.
-//
-// This allows you to customize how responses are generated during query operations.
-// Query prompts guide the LLM on how to format and style responses, what tone to use,
-// and how to incorporate retrieved information into the response.
-//
-// Required placeholders:
-// - {question}: Will be replaced with the user's query
-// - {context}: Will be replaced with the retrieved content/context
-//
-// Example prompt template:
-// ```
-// Answer the following question based on the provided information.
-//
-// Question: {question}
-//
-// Context:
-// {context}
-//
-// Answer:
-// ```
-type QueryPromptOverride struct {
-	// PromptTemplate Custom prompt template for generating responses to queries. REQUIRED PLACEHOLDERS: {question} and {context} must be included in the template. The {question} placeholder will be replaced with the user query, and {context} will be replaced with the retrieved content. Use this to control response style, format, and tone.
-	PromptTemplate *string `json:"prompt_template,omitempty"`
-
-	// SystemPrompt Custom system prompt that replaces Morphik's default query agent instructions. Use this to fully control the assistant's behavior when generating responses.
-	SystemPrompt *string `json:"system_prompt,omitempty"`
-}
-
-// QueryPromptOverrides Container for query-related prompt overrides.
-//
-// Use this class when customizing prompts for query operations, which may
-// include customizations for entity extraction, entity resolution, and
-// the query/response generation itself.
-//
-// This is the most feature-complete override class, supporting all customization types.
-//
-// Available customizations:
-// - entity_extraction: Customize how entities are identified in text
-// - entity_resolution: Customize how entity variants are grouped
-// - query: Customize response generation style, format, and tone
-//
-// Each type has its own required placeholders. See the specific class documentation
-// for details and examples.
-type QueryPromptOverrides struct {
-	// EntityExtraction Overrides for entity extraction prompts - controls how entities are identified in text during queries
-	EntityExtraction *EntityExtractionPromptOverride `json:"entity_extraction,omitempty"`
-
-	// EntityResolution Overrides for entity resolution prompts - controls how variant forms are grouped during queries
-	EntityResolution *EntityResolutionPromptOverride `json:"entity_resolution,omitempty"`
-
-	// Query Overrides for query prompts - controls response generation style, format, and tone
-	Query *QueryPromptOverride `json:"query,omitempty"`
-}
 
 // RequeueIngestionJob Job descriptor for requeuing an ingestion task.
 type RequeueIngestionJob struct {
@@ -1343,9 +1003,6 @@ type ServiceStatus struct {
 	ResponseTimeMs *float64 `json:"response_time_ms,omitempty"`
 	Status         string   `json:"status"`
 }
-
-// StructuredCompletion Structured completion object for schema-based responses
-type StructuredCompletion map[string]interface{}
 
 // SummaryResponse Response payload returned when reading or writing summaries.
 type SummaryResponse struct {
@@ -1504,24 +1161,6 @@ type BatchGetChunksBatchChunksPostParams struct {
 
 // BatchGetDocumentsBatchDocumentsPostParams defines parameters for BatchGetDocumentsBatchDocumentsPost.
 type BatchGetDocumentsBatchDocumentsPostParams struct {
-	Authorization *string `json:"authorization,omitempty"`
-}
-
-// GetChatHistoryChatChatIdGetParams defines parameters for GetChatHistoryChatChatIdGet.
-type GetChatHistoryChatChatIdGetParams struct {
-	Authorization *string `json:"authorization,omitempty"`
-}
-
-// ListChatConversationsChatsGetParams defines parameters for ListChatConversationsChatsGet.
-type ListChatConversationsChatsGetParams struct {
-	Limit         *int    `form:"limit,omitempty" json:"limit,omitempty"`
-	Authorization *string `json:"authorization,omitempty"`
-}
-
-// UpdateChatTitleChatsChatIdTitlePatchParams defines parameters for UpdateChatTitleChatsChatIdTitlePatch.
-type UpdateChatTitleChatsChatIdTitlePatchParams struct {
-	// Title New title for the chat
-	Title         string  `form:"title" json:"title"`
 	Authorization *string `json:"authorization,omitempty"`
 }
 
@@ -1771,11 +1410,6 @@ type UpsertFolderSummaryFoldersFolderIdOrNameSummaryPutParams struct {
 	Authorization *string `json:"authorization,omitempty"`
 }
 
-// QueryDocumentIngestDocumentQueryPostParams defines parameters for QueryDocumentIngestDocumentQueryPost.
-type QueryDocumentIngestDocumentQueryPostParams struct {
-	Authorization *string `json:"authorization,omitempty"`
-}
-
 // IngestFileIngestFilePostParams defines parameters for IngestFileIngestFilePost.
 type IngestFileIngestFilePostParams struct {
 	Authorization *string `json:"authorization,omitempty"`
@@ -1832,11 +1466,6 @@ type ListCustomModelsModelsCustomGetParams struct {
 
 // DeleteModelModelsModelIdDeleteParams defines parameters for DeleteModelModelsModelIdDelete.
 type DeleteModelModelsModelIdDeleteParams struct {
-	Authorization *string `json:"authorization,omitempty"`
-}
-
-// QueryCompletionQueryPostParams defines parameters for QueryCompletionQueryPost.
-type QueryCompletionQueryPostParams struct {
 	Authorization *string `json:"authorization,omitempty"`
 }
 
@@ -1949,9 +1578,6 @@ type MoveFolderFoldersFolderIdOrNameMovePostJSONRequestBody = FolderMove
 // UpsertFolderSummaryFoldersFolderIdOrNameSummaryPutJSONRequestBody defines body for UpsertFolderSummaryFoldersFolderIdOrNameSummaryPut for application/json ContentType.
 type UpsertFolderSummaryFoldersFolderIdOrNameSummaryPutJSONRequestBody = SummaryUpsertRequest
 
-// QueryDocumentIngestDocumentQueryPostMultipartRequestBody defines body for QueryDocumentIngestDocumentQueryPost for multipart/form-data ContentType.
-type QueryDocumentIngestDocumentQueryPostMultipartRequestBody = BodyQueryDocumentIngestDocumentQueryPost
-
 // IngestFileIngestFilePostMultipartRequestBody defines body for IngestFileIngestFilePost for multipart/form-data ContentType.
 type IngestFileIngestFilePostMultipartRequestBody = BodyIngestFileIngestFilePost
 
@@ -1969,9 +1595,6 @@ type MigrateDocumentMigrateDocumentPostMultipartRequestBody = BodyMigrateDocumen
 
 // SaveModelModelsPostJSONRequestBody defines body for SaveModelModelsPost for application/json ContentType.
 type SaveModelModelsPostJSONRequestBody = SaveModelRequest
-
-// QueryCompletionQueryPostJSONRequestBody defines body for QueryCompletionQueryPost for application/json ContentType.
-type QueryCompletionQueryPostJSONRequestBody = CompletionQueryRequest
 
 // RetrieveChunksRetrieveChunksPostJSONRequestBody defines body for RetrieveChunksRetrieveChunksPost for application/json ContentType.
 type RetrieveChunksRetrieveChunksPostJSONRequestBody = RetrieveRequest
@@ -2363,192 +1986,6 @@ func (t BatchDocumentsRequest_FolderName) MarshalJSON() ([]byte, error) {
 }
 
 func (t *BatchDocumentsRequest_FolderName) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCompletionQueryRequestFolderName0 returns the union data inside the CompletionQueryRequest_FolderName as a CompletionQueryRequestFolderName0
-func (t CompletionQueryRequest_FolderName) AsCompletionQueryRequestFolderName0() (CompletionQueryRequestFolderName0, error) {
-	var body CompletionQueryRequestFolderName0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCompletionQueryRequestFolderName0 overwrites any union data inside the CompletionQueryRequest_FolderName as the provided CompletionQueryRequestFolderName0
-func (t *CompletionQueryRequest_FolderName) FromCompletionQueryRequestFolderName0(v CompletionQueryRequestFolderName0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCompletionQueryRequestFolderName0 performs a merge with any union data inside the CompletionQueryRequest_FolderName, using the provided CompletionQueryRequestFolderName0
-func (t *CompletionQueryRequest_FolderName) MergeCompletionQueryRequestFolderName0(v CompletionQueryRequestFolderName0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCompletionQueryRequestFolderName1 returns the union data inside the CompletionQueryRequest_FolderName as a CompletionQueryRequestFolderName1
-func (t CompletionQueryRequest_FolderName) AsCompletionQueryRequestFolderName1() (CompletionQueryRequestFolderName1, error) {
-	var body CompletionQueryRequestFolderName1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCompletionQueryRequestFolderName1 overwrites any union data inside the CompletionQueryRequest_FolderName as the provided CompletionQueryRequestFolderName1
-func (t *CompletionQueryRequest_FolderName) FromCompletionQueryRequestFolderName1(v CompletionQueryRequestFolderName1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCompletionQueryRequestFolderName1 performs a merge with any union data inside the CompletionQueryRequest_FolderName, using the provided CompletionQueryRequestFolderName1
-func (t *CompletionQueryRequest_FolderName) MergeCompletionQueryRequestFolderName1(v CompletionQueryRequestFolderName1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CompletionQueryRequest_FolderName) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CompletionQueryRequest_FolderName) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCompletionQueryRequestSchema0 returns the union data inside the CompletionQueryRequest_Schema as a CompletionQueryRequestSchema0
-func (t CompletionQueryRequest_Schema) AsCompletionQueryRequestSchema0() (CompletionQueryRequestSchema0, error) {
-	var body CompletionQueryRequestSchema0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCompletionQueryRequestSchema0 overwrites any union data inside the CompletionQueryRequest_Schema as the provided CompletionQueryRequestSchema0
-func (t *CompletionQueryRequest_Schema) FromCompletionQueryRequestSchema0(v CompletionQueryRequestSchema0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCompletionQueryRequestSchema0 performs a merge with any union data inside the CompletionQueryRequest_Schema, using the provided CompletionQueryRequestSchema0
-func (t *CompletionQueryRequest_Schema) MergeCompletionQueryRequestSchema0(v CompletionQueryRequestSchema0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCompletionQueryRequestSchema1 returns the union data inside the CompletionQueryRequest_Schema as a CompletionQueryRequestSchema1
-func (t CompletionQueryRequest_Schema) AsCompletionQueryRequestSchema1() (CompletionQueryRequestSchema1, error) {
-	var body CompletionQueryRequestSchema1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCompletionQueryRequestSchema1 overwrites any union data inside the CompletionQueryRequest_Schema as the provided CompletionQueryRequestSchema1
-func (t *CompletionQueryRequest_Schema) FromCompletionQueryRequestSchema1(v CompletionQueryRequestSchema1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCompletionQueryRequestSchema1 performs a merge with any union data inside the CompletionQueryRequest_Schema, using the provided CompletionQueryRequestSchema1
-func (t *CompletionQueryRequest_Schema) MergeCompletionQueryRequestSchema1(v CompletionQueryRequestSchema1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CompletionQueryRequest_Schema) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CompletionQueryRequest_Schema) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCompletionResponseCompletion0 returns the union data inside the CompletionResponse_Completion as a CompletionResponseCompletion0
-func (t CompletionResponse_Completion) AsCompletionResponseCompletion0() (CompletionResponseCompletion0, error) {
-	var body CompletionResponseCompletion0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCompletionResponseCompletion0 overwrites any union data inside the CompletionResponse_Completion as the provided CompletionResponseCompletion0
-func (t *CompletionResponse_Completion) FromCompletionResponseCompletion0(v CompletionResponseCompletion0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCompletionResponseCompletion0 performs a merge with any union data inside the CompletionResponse_Completion, using the provided CompletionResponseCompletion0
-func (t *CompletionResponse_Completion) MergeCompletionResponseCompletion0(v CompletionResponseCompletion0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsStructuredCompletion returns the union data inside the CompletionResponse_Completion as a StructuredCompletion
-func (t CompletionResponse_Completion) AsStructuredCompletion() (StructuredCompletion, error) {
-	var body StructuredCompletion
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStructuredCompletion overwrites any union data inside the CompletionResponse_Completion as the provided StructuredCompletion
-func (t *CompletionResponse_Completion) FromStructuredCompletion(v StructuredCompletion) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStructuredCompletion performs a merge with any union data inside the CompletionResponse_Completion, using the provided StructuredCompletion
-func (t *CompletionResponse_Completion) MergeStructuredCompletion(v StructuredCompletion) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CompletionResponse_Completion) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CompletionResponse_Completion) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -2963,27 +2400,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /batch/documents (the `BatchGetDocumentsBatchDocumentsPost` operationId).
 	BatchGetDocumentsBatchDocumentsPost(ctx context.Context, params *BatchGetDocumentsBatchDocumentsPostParams, body BatchGetDocumentsBatchDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetChatHistoryChatChatIdGet Get Chat History
-	//
-	// Retrieve the message history for a chat conversation.
-	//
-	// Corresponds with GET /chat/{chat_id} (the `GetChatHistoryChatChatIdGet` operationId).
-	GetChatHistoryChatChatIdGet(ctx context.Context, chatId string, params *GetChatHistoryChatChatIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListChatConversationsChatsGet List Chat Conversations
-	//
-	// List chat conversations available to the current user.
-	//
-	// Corresponds with GET /chats (the `ListChatConversationsChatsGet` operationId).
-	ListChatConversationsChatsGet(ctx context.Context, params *ListChatConversationsChatsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateChatTitleChatsChatIdTitlePatch Update Chat Title
-	//
-	// Update the title of a chat conversation.
-	//
-	// Corresponds with PATCH /chats/{chat_id}/title (the `UpdateChatTitleChatsChatIdTitlePatch` operationId).
-	UpdateChatTitleChatsChatIdTitlePatch(ctx context.Context, chatId string, params *UpdateChatTitleChatsChatIdTitlePatchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GenerateCloudUriCloudGenerateUriPostWithBody Generate Cloud Uri
 	//
@@ -3598,20 +3014,6 @@ type ClientInterface interface {
 	// Corresponds with GET /health (the `HealthCheckHealthGet` operationId).
 	HealthCheckHealthGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// QueryDocumentIngestDocumentQueryPostWithBody Query Document
-	//
-	// Execute a one-off analysis for a document using Morphik On-the-Fly, optionally enforcing structured output and
-	// scheduling a follow-up ingestion.
-	//
-	// `ingestion_options` is a JSON string controlling post-analysis ingestion behaviour via keys such as `ingest`,
-	// `metadata`, `use_colpali`, `folder_name`, and `end_user_id`. Additional keys are ignored. A
-	// :class:`DocumentQueryResponse` describing the inline analysis and any queued ingestion is returned.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /ingest/document/query (the `QueryDocumentIngestDocumentQueryPost` operationId).
-	QueryDocumentIngestDocumentQueryPostWithBody(ctx context.Context, params *QueryDocumentIngestDocumentQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// IngestFileIngestFilePostWithBody Ingest File
 	//
 	// Ingest a **file** asynchronously.
@@ -3755,24 +3157,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /ping (the `PingHealthPingGet` operationId).
 	PingHealthPingGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// QueryCompletionQueryPostWithBody Query Completion
-	//
-	// Generate completion using relevant chunks as context.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-	QueryCompletionQueryPostWithBody(ctx context.Context, params *QueryCompletionQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// QueryCompletionQueryPost Query Completion
-	//
-	// Generate completion using relevant chunks as context.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-	QueryCompletionQueryPost(ctx context.Context, params *QueryCompletionQueryPostParams, body QueryCompletionQueryPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RetrieveChunksRetrieveChunksPostWithBody Retrieve Chunks
 	//
@@ -4139,57 +3523,6 @@ func (c *Client) BatchGetDocumentsBatchDocumentsPostWithBody(ctx context.Context
 // Corresponds with POST /batch/documents (the `BatchGetDocumentsBatchDocumentsPost` operationId).
 func (c *Client) BatchGetDocumentsBatchDocumentsPost(ctx context.Context, params *BatchGetDocumentsBatchDocumentsPostParams, body BatchGetDocumentsBatchDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewBatchGetDocumentsBatchDocumentsPostRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetChatHistoryChatChatIdGet Get Chat History
-//
-// Retrieve the message history for a chat conversation.
-//
-// Corresponds with GET /chat/{chat_id} (the `GetChatHistoryChatChatIdGet` operationId).
-func (c *Client) GetChatHistoryChatChatIdGet(ctx context.Context, chatId string, params *GetChatHistoryChatChatIdGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetChatHistoryChatChatIdGetRequest(c.Server, chatId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListChatConversationsChatsGet List Chat Conversations
-//
-// List chat conversations available to the current user.
-//
-// Corresponds with GET /chats (the `ListChatConversationsChatsGet` operationId).
-func (c *Client) ListChatConversationsChatsGet(ctx context.Context, params *ListChatConversationsChatsGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListChatConversationsChatsGetRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateChatTitleChatsChatIdTitlePatch Update Chat Title
-//
-// Update the title of a chat conversation.
-//
-// Corresponds with PATCH /chats/{chat_id}/title (the `UpdateChatTitleChatsChatIdTitlePatch` operationId).
-func (c *Client) UpdateChatTitleChatsChatIdTitlePatch(ctx context.Context, chatId string, params *UpdateChatTitleChatsChatIdTitlePatchParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateChatTitleChatsChatIdTitlePatchRequest(c.Server, chatId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -5393,30 +4726,6 @@ func (c *Client) HealthCheckHealthGet(ctx context.Context, reqEditors ...Request
 	return c.Client.Do(req)
 }
 
-// QueryDocumentIngestDocumentQueryPostWithBody Query Document
-//
-// Execute a one-off analysis for a document using Morphik On-the-Fly, optionally enforcing structured output and
-// scheduling a follow-up ingestion.
-//
-// `ingestion_options` is a JSON string controlling post-analysis ingestion behaviour via keys such as `ingest`,
-// `metadata`, `use_colpali`, `folder_name`, and `end_user_id`. Additional keys are ignored. A
-// :class:`DocumentQueryResponse` describing the inline analysis and any queued ingestion is returned.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /ingest/document/query (the `QueryDocumentIngestDocumentQueryPost` operationId).
-func (c *Client) QueryDocumentIngestDocumentQueryPostWithBody(ctx context.Context, params *QueryDocumentIngestDocumentQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewQueryDocumentIngestDocumentQueryPostRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // IngestFileIngestFilePostWithBody Ingest File
 //
 // Ingest a **file** asynchronously.
@@ -5702,44 +5011,6 @@ func (c *Client) DeleteModelModelsModelIdDelete(ctx context.Context, modelId str
 // Corresponds with GET /ping (the `PingHealthPingGet` operationId).
 func (c *Client) PingHealthPingGet(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPingHealthPingGetRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// QueryCompletionQueryPostWithBody Query Completion
-//
-// Generate completion using relevant chunks as context.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-func (c *Client) QueryCompletionQueryPostWithBody(ctx context.Context, params *QueryCompletionQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewQueryCompletionQueryPostRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// QueryCompletionQueryPost Query Completion
-//
-// Generate completion using relevant chunks as context.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-func (c *Client) QueryCompletionQueryPost(ctx context.Context, params *QueryCompletionQueryPostParams, body QueryCompletionQueryPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewQueryCompletionQueryPostRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6679,196 +5950,6 @@ func NewBatchGetDocumentsBatchDocumentsPostRequestWithBody(server string, params
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.Authorization != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "authorization", *params.Authorization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("authorization", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewGetChatHistoryChatChatIdGetRequest constructs an http.Request for the GetChatHistoryChatChatIdGet method
-func NewGetChatHistoryChatChatIdGetRequest(server string, chatId string, params *GetChatHistoryChatChatIdGetParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "chat_id", chatId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/chat/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.Authorization != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "authorization", *params.Authorization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("authorization", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewListChatConversationsChatsGetRequest constructs an http.Request for the ListChatConversationsChatsGet method
-func NewListChatConversationsChatsGetRequest(server string, params *ListChatConversationsChatsGetParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/chats")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.Authorization != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "authorization", *params.Authorization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("authorization", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewUpdateChatTitleChatsChatIdTitlePatchRequest constructs an http.Request for the UpdateChatTitleChatsChatIdTitlePatch method
-func NewUpdateChatTitleChatsChatIdTitlePatchRequest(server string, chatId string, params *UpdateChatTitleChatsChatIdTitlePatchParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "chat_id", chatId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/chats/%s/title", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "title", params.Title, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	if params != nil {
 
@@ -9305,50 +8386,6 @@ func NewHealthCheckHealthGetRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewQueryDocumentIngestDocumentQueryPostRequestWithBody constructs an http.Request for the QueryDocumentIngestDocumentQueryPost method, with any body, and a specified content type
-func NewQueryDocumentIngestDocumentQueryPostRequestWithBody(server string, params *QueryDocumentIngestDocumentQueryPostParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ingest/document/query")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.Authorization != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "authorization", *params.Authorization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("authorization", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
 // NewIngestFileIngestFilePostRequestWithBody constructs an http.Request for the IngestFileIngestFilePost method, with any body, and a specified content type
 func NewIngestFileIngestFilePostRequestWithBody(server string, params *IngestFileIngestFilePostParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
@@ -9953,61 +8990,6 @@ func NewPingHealthPingGetRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewQueryCompletionQueryPostRequest calls the generic QueryCompletionQueryPost builder with application/json body
-func NewQueryCompletionQueryPostRequest(server string, params *QueryCompletionQueryPostParams, body QueryCompletionQueryPostJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewQueryCompletionQueryPostRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewQueryCompletionQueryPostRequestWithBody constructs an http.Request for the QueryCompletionQueryPost method, with any body, and a specified content type
-func NewQueryCompletionQueryPostRequestWithBody(server string, params *QueryCompletionQueryPostParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/query")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.Authorization != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "authorization", *params.Authorization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("authorization", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
 // NewRetrieveChunksRetrieveChunksPostRequest calls the generic RetrieveChunksRetrieveChunksPost builder with application/json body
 func NewRetrieveChunksRetrieveChunksPostRequest(server string, params *RetrieveChunksRetrieveChunksPostParams, body RetrieveChunksRetrieveChunksPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -10560,33 +9542,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /batch/documents (the `BatchGetDocumentsBatchDocumentsPost` operationId).
 	BatchGetDocumentsBatchDocumentsPostWithResponse(ctx context.Context, params *BatchGetDocumentsBatchDocumentsPostParams, body BatchGetDocumentsBatchDocumentsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*BatchGetDocumentsBatchDocumentsPostResponse, error)
-
-	// GetChatHistoryChatChatIdGetWithResponse Get Chat History
-	//
-	// Retrieve the message history for a chat conversation.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /chat/{chat_id} (the `GetChatHistoryChatChatIdGet` operationId).
-	GetChatHistoryChatChatIdGetWithResponse(ctx context.Context, chatId string, params *GetChatHistoryChatChatIdGetParams, reqEditors ...RequestEditorFn) (*GetChatHistoryChatChatIdGetResponse, error)
-
-	// ListChatConversationsChatsGetWithResponse List Chat Conversations
-	//
-	// List chat conversations available to the current user.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /chats (the `ListChatConversationsChatsGet` operationId).
-	ListChatConversationsChatsGetWithResponse(ctx context.Context, params *ListChatConversationsChatsGetParams, reqEditors ...RequestEditorFn) (*ListChatConversationsChatsGetResponse, error)
-
-	// UpdateChatTitleChatsChatIdTitlePatchWithResponse Update Chat Title
-	//
-	// Update the title of a chat conversation.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PATCH /chats/{chat_id}/title (the `UpdateChatTitleChatsChatIdTitlePatch` operationId).
-	UpdateChatTitleChatsChatIdTitlePatchWithResponse(ctx context.Context, chatId string, params *UpdateChatTitleChatsChatIdTitlePatchParams, reqEditors ...RequestEditorFn) (*UpdateChatTitleChatsChatIdTitlePatchResponse, error)
 
 	// GenerateCloudUriCloudGenerateUriPostWithBodyWithResponse Generate Cloud Uri
 	//
@@ -11239,20 +10194,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /health (the `HealthCheckHealthGet` operationId).
 	HealthCheckHealthGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HealthCheckHealthGetResponse, error)
 
-	// QueryDocumentIngestDocumentQueryPostWithBodyWithResponse Query Document
-	//
-	// Execute a one-off analysis for a document using Morphik On-the-Fly, optionally enforcing structured output and
-	// scheduling a follow-up ingestion.
-	//
-	// `ingestion_options` is a JSON string controlling post-analysis ingestion behaviour via keys such as `ingest`,
-	// `metadata`, `use_colpali`, `folder_name`, and `end_user_id`. Additional keys are ignored. A
-	// :class:`DocumentQueryResponse` describing the inline analysis and any queued ingestion is returned.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /ingest/document/query (the `QueryDocumentIngestDocumentQueryPost` operationId).
-	QueryDocumentIngestDocumentQueryPostWithBodyWithResponse(ctx context.Context, params *QueryDocumentIngestDocumentQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryDocumentIngestDocumentQueryPostResponse, error)
-
 	// IngestFileIngestFilePostWithBodyWithResponse Ingest File
 	//
 	// Ingest a **file** asynchronously.
@@ -11408,24 +10349,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /ping (the `PingHealthPingGet` operationId).
 	PingHealthPingGetWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PingHealthPingGetResponse, error)
-
-	// QueryCompletionQueryPostWithBodyWithResponse Query Completion
-	//
-	// Generate completion using relevant chunks as context.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-	QueryCompletionQueryPostWithBodyWithResponse(ctx context.Context, params *QueryCompletionQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryCompletionQueryPostResponse, error)
-
-	// QueryCompletionQueryPostWithResponse Query Completion
-	//
-	// Generate completion using relevant chunks as context.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-	QueryCompletionQueryPostWithResponse(ctx context.Context, params *QueryCompletionQueryPostParams, body QueryCompletionQueryPostJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryCompletionQueryPostResponse, error)
 
 	// RetrieveChunksRetrieveChunksPostWithBodyWithResponse Retrieve Chunks
 	//
@@ -11985,150 +10908,6 @@ func (r BatchGetDocumentsBatchDocumentsPostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r BatchGetDocumentsBatchDocumentsPostResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetChatHistoryChatChatIdGetResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]ChatMessage
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetChatHistoryChatChatIdGetResponse) GetJSON200() *[]ChatMessage {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetChatHistoryChatChatIdGetResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetChatHistoryChatChatIdGetResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetChatHistoryChatChatIdGetResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetChatHistoryChatChatIdGetResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetChatHistoryChatChatIdGetResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListChatConversationsChatsGetResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]map[string]interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListChatConversationsChatsGetResponse) GetJSON200() *[]map[string]interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ListChatConversationsChatsGetResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ListChatConversationsChatsGetResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListChatConversationsChatsGetResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListChatConversationsChatsGetResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListChatConversationsChatsGetResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateChatTitleChatsChatIdTitlePatchResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ChatTitleResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateChatTitleChatsChatIdTitlePatchResponse) GetJSON200() *ChatTitleResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r UpdateChatTitleChatsChatIdTitlePatchResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateChatTitleChatsChatIdTitlePatchResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateChatTitleChatsChatIdTitlePatchResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateChatTitleChatsChatIdTitlePatchResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateChatTitleChatsChatIdTitlePatchResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14000,54 +12779,6 @@ func (r HealthCheckHealthGetResponse) ContentType() string {
 	return ""
 }
 
-type QueryDocumentIngestDocumentQueryPostResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *DocumentQueryResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r QueryDocumentIngestDocumentQueryPostResponse) GetJSON200() *DocumentQueryResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r QueryDocumentIngestDocumentQueryPostResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r QueryDocumentIngestDocumentQueryPostResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r QueryDocumentIngestDocumentQueryPostResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r QueryDocumentIngestDocumentQueryPostResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r QueryDocumentIngestDocumentQueryPostResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type IngestFileIngestFilePostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14617,54 +13348,6 @@ func (r PingHealthPingGetResponse) ContentType() string {
 	return ""
 }
 
-type QueryCompletionQueryPostResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *CompletionResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r QueryCompletionQueryPostResponse) GetJSON200() *CompletionResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r QueryCompletionQueryPostResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r QueryCompletionQueryPostResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r QueryCompletionQueryPostResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r QueryCompletionQueryPostResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r QueryCompletionQueryPostResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type RetrieveChunksRetrieveChunksPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15212,51 +13895,6 @@ func (c *ClientWithResponses) BatchGetDocumentsBatchDocumentsPostWithResponse(ct
 		return nil, err
 	}
 	return ParseBatchGetDocumentsBatchDocumentsPostResponse(rsp)
-}
-
-// GetChatHistoryChatChatIdGetWithResponse Get Chat History
-//
-// Retrieve the message history for a chat conversation.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /chat/{chat_id} (the `GetChatHistoryChatChatIdGet` operationId).
-func (c *ClientWithResponses) GetChatHistoryChatChatIdGetWithResponse(ctx context.Context, chatId string, params *GetChatHistoryChatChatIdGetParams, reqEditors ...RequestEditorFn) (*GetChatHistoryChatChatIdGetResponse, error) {
-	rsp, err := c.GetChatHistoryChatChatIdGet(ctx, chatId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetChatHistoryChatChatIdGetResponse(rsp)
-}
-
-// ListChatConversationsChatsGetWithResponse List Chat Conversations
-//
-// List chat conversations available to the current user.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /chats (the `ListChatConversationsChatsGet` operationId).
-func (c *ClientWithResponses) ListChatConversationsChatsGetWithResponse(ctx context.Context, params *ListChatConversationsChatsGetParams, reqEditors ...RequestEditorFn) (*ListChatConversationsChatsGetResponse, error) {
-	rsp, err := c.ListChatConversationsChatsGet(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListChatConversationsChatsGetResponse(rsp)
-}
-
-// UpdateChatTitleChatsChatIdTitlePatchWithResponse Update Chat Title
-//
-// Update the title of a chat conversation.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /chats/{chat_id}/title (the `UpdateChatTitleChatsChatIdTitlePatch` operationId).
-func (c *ClientWithResponses) UpdateChatTitleChatsChatIdTitlePatchWithResponse(ctx context.Context, chatId string, params *UpdateChatTitleChatsChatIdTitlePatchParams, reqEditors ...RequestEditorFn) (*UpdateChatTitleChatsChatIdTitlePatchResponse, error) {
-	rsp, err := c.UpdateChatTitleChatsChatIdTitlePatch(ctx, chatId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateChatTitleChatsChatIdTitlePatchResponse(rsp)
 }
 
 // GenerateCloudUriCloudGenerateUriPostWithBodyWithResponse Generate Cloud Uri
@@ -16258,26 +14896,6 @@ func (c *ClientWithResponses) HealthCheckHealthGetWithResponse(ctx context.Conte
 	return ParseHealthCheckHealthGetResponse(rsp)
 }
 
-// QueryDocumentIngestDocumentQueryPostWithBodyWithResponse Query Document
-//
-// Execute a one-off analysis for a document using Morphik On-the-Fly, optionally enforcing structured output and
-// scheduling a follow-up ingestion.
-//
-// `ingestion_options` is a JSON string controlling post-analysis ingestion behaviour via keys such as `ingest`,
-// `metadata`, `use_colpali`, `folder_name`, and `end_user_id`. Additional keys are ignored. A
-// :class:`DocumentQueryResponse` describing the inline analysis and any queued ingestion is returned.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /ingest/document/query (the `QueryDocumentIngestDocumentQueryPost` operationId).
-func (c *ClientWithResponses) QueryDocumentIngestDocumentQueryPostWithBodyWithResponse(ctx context.Context, params *QueryDocumentIngestDocumentQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryDocumentIngestDocumentQueryPostResponse, error) {
-	rsp, err := c.QueryDocumentIngestDocumentQueryPostWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseQueryDocumentIngestDocumentQueryPostResponse(rsp)
-}
-
 // IngestFileIngestFilePostWithBodyWithResponse Ingest File
 //
 // Ingest a **file** asynchronously.
@@ -16523,36 +15141,6 @@ func (c *ClientWithResponses) PingHealthPingGetWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParsePingHealthPingGetResponse(rsp)
-}
-
-// QueryCompletionQueryPostWithBodyWithResponse Query Completion
-//
-// Generate completion using relevant chunks as context.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-func (c *ClientWithResponses) QueryCompletionQueryPostWithBodyWithResponse(ctx context.Context, params *QueryCompletionQueryPostParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryCompletionQueryPostResponse, error) {
-	rsp, err := c.QueryCompletionQueryPostWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseQueryCompletionQueryPostResponse(rsp)
-}
-
-// QueryCompletionQueryPostWithResponse Query Completion
-//
-// Generate completion using relevant chunks as context.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /query (the `QueryCompletionQueryPost` operationId).
-func (c *ClientWithResponses) QueryCompletionQueryPostWithResponse(ctx context.Context, params *QueryCompletionQueryPostParams, body QueryCompletionQueryPostJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryCompletionQueryPostResponse, error) {
-	rsp, err := c.QueryCompletionQueryPost(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseQueryCompletionQueryPostResponse(rsp)
 }
 
 // RetrieveChunksRetrieveChunksPostWithBodyWithResponse Retrieve Chunks
@@ -17063,105 +15651,6 @@ func ParseBatchGetDocumentsBatchDocumentsPostResponse(rsp *http.Response) (*Batc
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []Document
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetChatHistoryChatChatIdGetResponse parses an HTTP response from a GetChatHistoryChatChatIdGetWithResponse call
-func ParseGetChatHistoryChatChatIdGetResponse(rsp *http.Response) (*GetChatHistoryChatChatIdGetResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetChatHistoryChatChatIdGetResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []ChatMessage
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListChatConversationsChatsGetResponse parses an HTTP response from a ListChatConversationsChatsGetWithResponse call
-func ParseListChatConversationsChatsGetResponse(rsp *http.Response) (*ListChatConversationsChatsGetResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListChatConversationsChatsGetResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []map[string]interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateChatTitleChatsChatIdTitlePatchResponse parses an HTTP response from a UpdateChatTitleChatsChatIdTitlePatchWithResponse call
-func ParseUpdateChatTitleChatsChatIdTitlePatchResponse(rsp *http.Response) (*UpdateChatTitleChatsChatIdTitlePatchResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateChatTitleChatsChatIdTitlePatchResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ChatTitleResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -18459,39 +16948,6 @@ func ParseHealthCheckHealthGetResponse(rsp *http.Response) (*HealthCheckHealthGe
 	return response, nil
 }
 
-// ParseQueryDocumentIngestDocumentQueryPostResponse parses an HTTP response from a QueryDocumentIngestDocumentQueryPostWithResponse call
-func ParseQueryDocumentIngestDocumentQueryPostResponse(rsp *http.Response) (*QueryDocumentIngestDocumentQueryPostResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &QueryDocumentIngestDocumentQueryPostResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest DocumentQueryResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseIngestFileIngestFilePostResponse parses an HTTP response from a IngestFileIngestFilePostWithResponse call
 func ParseIngestFileIngestFilePostResponse(rsp *http.Response) (*IngestFileIngestFilePostResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18875,39 +17331,6 @@ func ParsePingHealthPingGetResponse(rsp *http.Response) (*PingHealthPingGetRespo
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseQueryCompletionQueryPostResponse parses an HTTP response from a QueryCompletionQueryPostWithResponse call
-func ParseQueryCompletionQueryPostResponse(rsp *http.Response) (*QueryCompletionQueryPostResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &QueryCompletionQueryPostResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CompletionResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
 
 	}
 

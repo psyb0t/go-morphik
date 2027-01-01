@@ -1,6 +1,6 @@
 {
   "name": "go-morphik",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Unofficial Go client for the Morphik API: ingestion, documents, retrieval, queries, models, cloud apps and connectors, generated from Morphik's published spec.",
   "author": {
     "name": "psyb0t",

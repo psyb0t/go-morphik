@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.4.0, 2027-01-01
+
+- Breaking: removed the operations that Morphik's API spec no longer lists. Each had a `Client` method, a `ClientWithResponses` `...WithResponse` method, a `New...Request` builder, a `Parse...Response` function, the `Params`, body and `Response` types, and the `ClientInterface` and `ClientWithResponsesInterface` entries.
+- Removed the connector operations `InitiateAuthEeConnectorsInitiateAuthPost`, `FinalizeAuthEeConnectorsFinalizeAuthPost`, `DisconnectEeConnectorsDisconnectPost`, `GetStatusEeConnectorsStatusPost`, `ListFilesEeConnectorsListFilesPost`, `GetInitiateAuthUrlEeConnectorsConnectorTypeAuthInitiateUrlGet`, `GetAuthStatusForConnectorEeConnectorsConnectorTypeAuthStatusGet`, `FinalizeManualAuthEeConnectorsConnectorTypeAuthFinalizePost`, `ConnectorOauthCallbackEeConnectorsConnectorTypeOauth2callbackGet`, `ListFilesForConnectorEeConnectorsConnectorTypeFilesGet`, `IngestFileEeConnectorsConnectorTypeIngestPost` and `IngestRepositoryEeConnectorsConnectorTypeIngestRepositoryPost`.
+- Removed the V2 operations `IngestDocumentV2V2DocumentsPost`, `DeleteDocumentV2V2DocumentsDocumentIdDelete` and `RetrieveChunksV2V2RetrieveChunksPost`.
+- Removed the summary operations `GetDocumentSummaryDocumentsDocumentIdSummaryGet`, `UpsertDocumentSummaryDocumentsDocumentIdSummaryPut`, `GetFolderSummaryFoldersFolderIdOrNameSummaryGet` and `UpsertFolderSummaryFoldersFolderIdOrNameSummaryPut`, and the folder operation `MoveFolderFoldersFolderIdOrNameMovePost`.
+- Removed the types those operations used: `BodyIngestDocumentV2V2DocumentsPost`, `ConnectorAuthRequest`, `ConnectorAuthResponse`, `ConnectorAuthStatus`, `ConnectorFile`, `ConnectorIngestRequest`, `ConnectorListFilesRequest`, `CredentialField`, `CredentialFieldOption`, `FileListResponse`, `FolderMove`, `GitHubRepositoryIngestRequest`, `ManualCredentialsAuthResponse` and `ManualCredentialsRequest`.
+- The regenerated `client.gen.go` also reorders and rewrites many other generated declarations.
+- Migration: delete calls to the removed methods and types. Use the remaining operations, for example `RetrieveChunksRetrieveChunksPost`.
+
 ## v0.3.0, 2026-12-30
 
 - Breaking: removed six operations that Morphik's API spec no longer lists. Each had a `Client` method, a `ClientWithResponses` `...WithResponse` method, a `New...Request` builder, a `Parse...Response` function, a response type and the `ClientInterface` entries.
